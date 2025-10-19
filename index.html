@@ -1,0 +1,485 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel & Botz Store</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --primary: #ff4757;
+            --secondary: #2ed573;
+            --accent: #3742fa;
+            --dark: #2f3542;
+            --light: #f1f2f6;
+        }
+
+        body {
+            background: linear-gradient(135deg, #ff6b6b, #ffa502, #7bed9f, #70a1ff);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: #2f3542;
+            min-height: 100vh;
+            padding: 20px;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            margin-bottom: 30px;
+        }
+
+        .logo-container {
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            margin-right: 15px;
+            border: 3px solid var(--primary);
+        }
+
+        .logo-text {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .tagline {
+            font-size: 1rem;
+            color: var(--dark);
+            margin-top: 5px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-link {
+            text-decoration: none;
+            color: var(--dark);
+            font-weight: 600;
+            padding: 8px 15px;
+            border-radius: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .nav-link:hover {
+            background-color: var(--primary);
+            color: white;
+        }
+
+        .hero {
+            text-align: center;
+            padding: 40px 20px;
+            margin-bottom: 40px;
+            background-color: rgba(255, 255, 255, 0.85);
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 15px;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            max-width: 700px;
+            margin: 0 auto 25px;
+            color: var(--dark);
+        }
+
+        .cta-button {
+            display: inline-block;
+            background: linear-gradient(90deg, var(--primary), var(--accent));
+            color: white;
+            padding: 12px 30px;
+            border-radius: 30px;
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            box-shadow: 0 5px 15px rgba(255, 71, 87, 0.4);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(255, 71, 87, 0.6);
+        }
+
+        .products {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+
+        .product-card {
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+        }
+
+        .product-header {
+            padding: 20px;
+            text-align: center;
+            color: white;
+        }
+
+        .product-1 .product-header {
+            background: linear-gradient(90deg, #ff6b6b, #ffa502);
+        }
+
+        .product-2 .product-header {
+            background: linear-gradient(90deg, #7bed9f, #70a1ff);
+        }
+
+        .product-3 .product-header {
+            background: linear-gradient(90deg, #ff9ff3, #f368e0);
+        }
+
+        .product-title {
+            font-size: 1.6rem;
+            margin-bottom: 10px;
+        }
+
+        .product-icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+
+        .product-body {
+            padding: 20px;
+        }
+
+        .price-list {
+            list-style: none;
+        }
+
+        .price-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px dashed #ddd;
+        }
+
+        .price-item:last-child {
+            border-bottom: none;
+        }
+
+        .price-name {
+            font-weight: 600;
+        }
+
+        .price-value {
+            font-weight: 700;
+            color: var(--primary);
+        }
+
+        .buy-button {
+            display: block;
+            width: 100%;
+            text-align: center;
+            background: linear-gradient(90deg, var(--secondary), var(--accent));
+            color: white;
+            padding: 12px;
+            border-radius: 10px;
+            text-decoration: none;
+            font-weight: 700;
+            margin-top: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .buy-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(46, 213, 115, 0.4);
+        }
+
+        .whatsapp-float {
+            position: fixed;
+            bottom: 25px;
+            right: 25px;
+            width: 60px;
+            height: 60px;
+            background-color: #25D366;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 5px 15px rgba(37, 211, 102, 0.5);
+            z-index: 1000;
+            transition: transform 0.3s ease;
+        }
+
+        .whatsapp-float:hover {
+            transform: scale(1.1);
+        }
+
+        .whatsapp-float i {
+            color: white;
+            font-size: 1.8rem;
+        }
+
+        footer {
+            text-align: center;
+            padding: 20px;
+            background-color: rgba(255, 255, 255, 0.9);
+            border-radius: 15px;
+            margin-top: 40px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .footer-text {
+            color: var(--dark);
+            font-weight: 600;
+        }
+
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+            }
+
+            .logo-container {
+                margin-bottom: 15px;
+            }
+
+            .nav-links {
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+
+            .products {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <div class="logo-container">
+                <img src="https://files.catbox.moe/3dtvoa.jpg" alt="Logo" class="logo">
+                <div>
+                    <div class="logo-text">PANEL & BOTZ STORE</div>
+                    <div class="tagline">Layanan Terbaik dengan Harga Terjangkau</div>
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="#" class="nav-link">Beranda</a>
+                <a href="#" class="nav-link">Produk</a>
+                <a href="#" class="nav-link">Kontak</a>
+            </div>
+        </header>
+
+        <section class="hero">
+            <h1>LAYANAN PANEL & BOTZ TERBAIK</h1>
+            <p>Tersedia berbagai pilihan panel dan botz dengan harga terjangkau dan kualitas terjamin</p>
+            <a href="https://wa.me/6285169405935?text=Halo,%20saya%20tertarik%20dengan%20produk%20Anda" class="cta-button" target="_blank">
+                <i class="fab fa-whatsapp"></i> Pesan Sekarang
+            </a>
+        </section>
+
+        <div class="products">
+            <!-- Produk 1: Panel Pterodactyl -->
+            <div class="product-card product-1">
+                <div class="product-header">
+                    <div class="product-icon">
+                        <i class="fas fa-server"></i>
+                    </div>
+                    <h2 class="product-title">PANEL PTERODACTYL</h2>
+                </div>
+                <div class="product-body">
+                    <ul class="price-list">
+                        <li class="price-item">
+                            <span class="price-name">1GB</span>
+                            <span class="price-value">Rp1.000</span>
+                        </li>
+                        <li class="price-item">
+                            <span class="price-name">2GB</span>
+                            <span class="price-value">Rp2.000</span>
+                        </li>
+                        <li class="price-item">
+                            <span class="price-name">3GB</span>
+                            <span class="price-value">Rp3.000</span>
+                        </li>
+                        <li class="price-item">
+                            <span class="price-name">4GB</span>
+                            <span class="price-value">Rp4.000</span>
+                        </li>
+                        <li class="price-item">
+                            <span class="price-name">5GB</span>
+                            <span class="price-value">Rp5.000</span>
+                        </li>
+                        <li class="price-item">
+                            <span class="price-name">6GB</span>
+                            <span class="price-value">Rp6.000</span>
+                        </li>
+                        <li class="price-item">
+                            <span class="price-name">7GB</span>
+                            <span class="price-value">Rp7.000</span>
+                        </li>
+                        <li class="price-item">
+                            <span class="price-name">8GB</span>
+                            <span class="price-value">Rp8.000</span>
+                        </li>
+                        <li class="price-item">
+                            <span class="price-name">9GB</span>
+                            <span class="price-value">Rp9.000</span>
+                        </li>
+                        <li class="price-item">
+                            <span class="price-name">10GB</span>
+                            <span class="price-value">Rp10.000</span>
+                        </li>
+                        <li class="price-item">
+                            <span class="price-name">UNLIMITED</span>
+                            <span class="price-value">Rp12.000</span>
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/6285169405935?text=Halo,%20saya%20ingin%20membeli%20Panel%20Pterodactyl" class="buy-button" target="_blank">
+                        BELI SEKARANG
+                    </a>
+                </div>
+            </div>
+
+            <!-- Produk 2: Panel Lainnya -->
+            <div class="product-card product-2">
+                <div class="product-header">
+                    <div class="product-icon">
+                        <i class="fas fa-layer-group"></i>
+                    </div>
+                    <h2 class="product-title">JENIS PANEL LAINNYA</h2>
+                </div>
+                <div class="product-body">
+                    <ul class="price-list">
+                        <li class="price-item">
+                            <span class="price-name">RESELLER PANEL</span>
+                            <span class="price-value">Rp15.000</span>
+                        </li>
+                        <li class="price-item">
+                            <span class="price-name">ADMIN PANEL</span>
+                            <span class="price-value">Rp20.000</span>
+                        </li>
+                        <li class="price-item">
+                            <span class="price-name">PT PANEL</span>
+                            <span class="price-value">Rp30.000</span>
+                        </li>
+                        <li class="price-item">
+                            <span class="price-name">OWN PANEL</span>
+                            <span class="price-value">Rp40.000</span>
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/6285169405935?text=Halo,%20saya%20ingin%20membeli%20Jenis%20Panel%20Lainnya" class="buy-button" target="_blank">
+                        BELI SEKARANG
+                    </a>
+                </div>
+            </div>
+
+            <!-- Produk 3: Sewa Botz -->
+            <div class="product-card product-3">
+                <div class="product-header">
+                    <div class="product-icon">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <h2 class="product-title">SEWA BOTZ PUSHKONTAK</h2>
+                    <p>ANTIKENON 90%</p>
+                </div>
+                <div class="product-body">
+                    <ul class="price-list">
+                        <li class="price-item">
+                            <span class="price-name">1 JAM</span>
+                            <span class="price-value">Rp2.000</span>
+                        </li>
+                        <li class="price-item">
+                            <span class="price-name">2 JAM</span>
+                            <span class="price-value">Rp3.000</span>
+                        </li>
+                        <li class="price-item">
+                            <span class="price-name">1 HARI</span>
+                            <span class="price-value">Rp5.000</span>
+                        </li>
+                        <li class="price-item">
+                            <span class="price-name">3 HARI</span>
+                            <span class="price-value">Rp7.000</span>
+                        </li>
+                        <li class="price-item">
+                            <span class="price-name">1 MINGGU</span>
+                            <span class="price-value">Rp10.000</span>
+                        </li>
+                        <li class="price-item">
+                            <span class="price-name">2 MINGGU</span>
+                            <span class="price-value">Rp15.000</span>
+                        </li>
+                        <li class="price-item">
+                            <span class="price-name">3 MINGGU</span>
+                            <span class="price-value">Rp20.000</span>
+                        </li>
+                        <li class="price-item">
+                            <span class="price-name">1 BULAN</span>
+                            <span class="price-value">Rp25.000</span>
+                        </li>
+                    </ul>
+                    <a href="https://wa.me/6285169405935?text=Halo,%20saya%20ingin%20menyewa%20Botz%20Pushkontak" class="buy-button" target="_blank">
+                        BELI SEKARANG
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p class="footer-text">© 2023 Panel & Botz Store. All Rights Reserved.</p>
+        </footer>
+    </div>
+
+    <!-- Floating WhatsApp Button -->
+    <a href="https://wa.me/6285169405935?text=Halo,%20saya%20tertarik%20dengan%20produk%20Anda" class="whatsapp-float" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+</body>
+</html>
